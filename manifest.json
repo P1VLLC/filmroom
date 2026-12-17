@@ -1,0 +1,202 @@
+[
+ {
+  "n": "002",
+  "call": "D SLIDE",
+  "result": "Complete",
+  "gain": "",
+  "file": "plays/002.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "003",
+  "call": "SAIL",
+  "result": "Complete",
+  "gain": "+15",
+  "file": "plays/003.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "005",
+  "call": "HAWKEYES STICKY",
+  "result": "Complete",
+  "gain": "+21",
+  "file": "plays/005.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "033",
+  "call": "SHOUT-SCAT",
+  "result": "Incomplete",
+  "gain": "",
+  "file": "plays/033.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "049",
+  "call": "SQUARE-SCAT",
+  "result": "Complete",
+  "gain": "+26",
+  "file": "plays/049.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "074",
+  "call": "DUSTY Y COP",
+  "result": "Complete",
+  "gain": "+14",
+  "file": "plays/074.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "075",
+  "call": "SMASH-SQUARE",
+  "result": "Complete",
+  "gain": "+7",
+  "file": "plays/075.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "076",
+  "call": "SCAT-PIG",
+  "result": "Complete",
+  "gain": "+12",
+  "file": "plays/076.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "077",
+  "call": "SCAT-SPIKE",
+  "result": "Incomplete",
+  "gain": "",
+  "file": "plays/077.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "078",
+  "call": "SCAT-DAGGER",
+  "result": "TD",
+  "gain": "",
+  "file": "plays/078.mp4",
+  "game": "Lee County 12-04",
+  "cues": [
+   "40-yard TD on 2nd and 10. Dagger.",
+   "What was the safety telling you before the snap? Where's #11 lined up?",
+   "Slot runs the seam to pull the safety. #11 digs underneath from the outside. Who's the defender you're putting in conflict?",
+   "When did you know it was there? Talk through the window and the throw.",
+   "What makes Dagger work? What should a young QB watch for?"
+  ],
+  "test": 1
+ },
+ {
+  "n": "106",
+  "call": "SMASH-SPLIT",
+  "result": "Complete",
+  "gain": "+13",
+  "file": "plays/106.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "107",
+  "call": "DOPE WHEEL",
+  "result": "Complete",
+  "gain": "+29",
+  "file": "plays/107.mp4",
+  "game": "Lee County 12-04",
+  "cues": [
+   "29 yards on the wheel.",
+   "What told you pre-snap the wheel could be there?",
+   "The inside routes pull the coverage, and #11 wheels up the sideline. Who has to carry him, and why can't he?",
+   "Touch or drive? How did you put this ball where only #11 gets it?",
+   "When should a young QB look for the wheel?"
+  ],
+  "test": 3
+ },
+ {
+  "n": "109",
+  "call": "SCAT-SQUARE",
+  "result": "Incomplete",
+  "gain": "",
+  "file": "plays/109.mp4",
+  "game": "Lee County 12-04",
+  "cues": [
+   "This one didn't connect. Let's be honest about why.",
+   "Trips to the right. Why are you looking backside?",
+   "One-on-one on the fade to the left. What did you like about it?",
+   "Where should this ball be? What happened?",
+   "What would you do differently next time? What should a young QB learn from a miss?"
+  ],
+  "test": 5
+ },
+ {
+  "n": "122",
+  "call": "IOWA MINUS GHOST",
+  "result": "Complete",
+  "gain": "+27",
+  "file": "plays/122.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "126",
+  "call": "BAYLOR GHOST",
+  "result": "Complete",
+  "gain": "+20",
+  "file": "plays/126.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "127",
+  "call": "SPIKE-SLANT",
+  "result": "Complete",
+  "gain": "+9",
+  "file": "plays/127.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "130",
+  "call": "DUKE",
+  "result": "Complete",
+  "gain": "+8",
+  "file": "plays/130.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "147",
+  "call": "PIG-SCAT",
+  "result": "Complete",
+  "gain": "+33",
+  "file": "plays/147.mp4",
+  "game": "Lee County 12-04",
+  "cues": [
+   "4th and 12. Season on the line. 33 yards.",
+   "What coverage did you get? Where's the leverage on #11?",
+   "#88 on the seam, #0 on the scat, #11 going vertical outside. Which one is the answer against this look, and why?",
+   "Why #11? Talk ball placement and trusting your guy.",
+   "What do you tell a young QB about throwing on 4th down?"
+  ],
+  "test": 2
+ },
+ {
+  "n": "149",
+  "call": "TIGERS",
+  "result": "Complete",
+  "gain": "+4",
+  "file": "plays/149.mp4",
+  "game": "Lee County 12-04"
+ },
+ {
+  "n": "150",
+  "call": "SHOVE-PIG",
+  "result": "TD",
+  "gain": "+19",
+  "file": "plays/150.mp4",
+  "game": "Lee County 12-04",
+  "cues": [
+   "3rd and 3 in the red zone. Touchdown.",
+   "Red-zone look: what's the corner doing, and how much space do you have?",
+   "#9 carries the corner, #11 runs the pig underneath it. Explain the high-low.",
+   "Timing: when does the ball have to come out, and where?",
+   "What's different about throwing in the red zone?"
+  ],
+  "test": 4
+ }
+]
