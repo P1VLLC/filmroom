@@ -63,6 +63,18 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
 <style>
 #studio{position:fixed;inset:0;display:flex;flex-direction:column;background:#000;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .top{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#fsheet{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+#fsheet.hidden{display:none}
+.fbox{background:#12161e;border-top:3px solid var(--gold);width:100%;max-width:560px;padding:18px 18px 24px;border-radius:16px 16px 0 0}
+.fbox h3{margin:0 0 12px;font-family:"Barlow Condensed";font-size:24px}
+.fbox label{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:16px;border-bottom:1px solid #222a36}
+.fbox input[type=checkbox]{width:22px;height:22px;accent-color:#ef4444}
+.fbox textarea{width:100%;box-sizing:border-box;margin:12px 0;background:#0b0e13;color:#fff;border:1px solid #2a3240;border-radius:10px;padding:10px;font-size:16px;font-family:inherit}
+.fbox .row{display:flex;gap:10px}.fbox .row button{flex:1}
+#fsend{background:#ef4444;color:#fff}
+#fcancel{background:#1a1f29;color:#fff}
+.fsm{color:var(--dim);font-size:13px;margin:10px 0 0}
+.badge.flag{background:#ef4444;color:#fff}
 .top button{background:#1a1f29;padding:0 14px;min-height:40px;font-size:14px}
 .top .ttl{flex:1;font-family:"Barlow Condensed";font-weight:800;font-size:20px;line-height:1.05;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .stage{flex:1;display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative}
@@ -90,7 +102,7 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
 #studio.live .beat .tip{visibility:hidden}
 </style>
 <section id="studio" class="hidden">
-  <div class="top"><button id="back">‹ Plays</button><div class="ttl" id="sttl"></div><button id="flip" title="Switch camera">⟲ Cam</button></div>
+  <div class="top"><button id="back">‹ Plays</button><div class="ttl" id="sttl"></div><button id="flag" title="Routes wrong">⚑ Fix</button><button id="flip" title="Switch camera">⟲ Cam</button></div>
   <div class="stage">
     <canvas id="cv" width="1080" height="1920"></canvas>
     <div id="timer" class="hidden"><i></i><span id="tt">0:00</span></div>
@@ -119,6 +131,15 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
 .fire button{background:#1a1f29;padding:0 14px;min-height:40px;font-size:14px}
 .fire button.on{background:var(--gold);color:#111}
 </style>
+<div id="fsheet" class="hidden"><div class="fbox">
+  <h3 id="fttl">Something wrong on this play?</h3>
+  <label><input type="checkbox" value="Wrong receiver in gold"> Ball went to a different receiver</label>
+  <label><input type="checkbox" value="Routes drawn wrong"> Routes are drawn wrong</label>
+  <label><input type="checkbox" value="Wrong player number"> Wrong jersey number</label>
+  <textarea id="fnote" rows="3" placeholder="What really happened? e.g. inside guys ran digs, ball went to #8"></textarea>
+  <div class="row"><button id="fcancel">Cancel</button><button id="fsend">Text it to Dad</button></div>
+  <p class="fsm">Flagged plays get redrawn. Skip recording this one until it's fixed.</p>
+</div></div>
 <section id="review" class="hidden">
   <h2 style="font-size:24px" id="rttl">Review take</h2>
   <video id="rv" playsinline controls></video>
@@ -158,6 +179,8 @@ const cv=$("cv"),cx=cv.getContext("2d");
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const takes=store.get("dbfr_takes",{});
+const flags=store.get("dbfr_flags",{});
+const DAD="+12392002679";
 
 function show(id){for(const s of["home","studio","review","err"])$(s).classList.toggle("hidden",s!==id)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -168,11 +191,19 @@ function renderList(){
   const F=[["all","All"],["todo","Not done"],["TD","TDs"],["Complete","Completions"],["Incomplete","Incompletions"]];
   $("filters").innerHTML=F.map(([k,l])=>`<button data-f="${k}" class="${filter===k?"on":""}">${l}</button>`).join("");
   const L=[...plays].sort((a,b)=>(a.test||99)-(b.test||99)).filter(p=>filter==="all"||(filter==="todo"?!takes[p.n]:p.result===filter));
-  $("list").innerHTML=L.map(p=>`<button class="play" data-n="${esc(p.n)}"><span class="num">${esc(p.ep)}</span><span class="t"><b>${esc(p.call)}</b><span>${esc(p.game)} · ${esc(res(p))}</span></span>${p.test?`<span class="badge" style="background:var(--gold);color:#111">Test ${p.test}</span>`:""}<span class="badge ${takes[p.n]?"done":""}">${takes[p.n]?takes[p.n]+" take"+(takes[p.n]>1?"s":""):"Not done"}</span></button>`).join("")||`<p style="color:var(--dim)">Nothing here.</p>`;
+  $("list").innerHTML=L.map(p=>`<button class="play" data-n="${esc(p.n)}"><span class="num">${esc(p.ep)}</span><span class="t"><b>${esc(p.call)}</b><span>${esc(p.game)} · ${esc(res(p))}</span></span>${p.fixing?`<span class="badge flag">⚑ Being fixed</span>`:(flags[p.n]&&flags[p.n].v===(p.v||0))?`<span class="badge flag">⚑ Flagged</span>`:""}${p.test?`<span class="badge" style="background:var(--gold);color:#111">Test ${p.test}</span>`:""}<span class="badge ${takes[p.n]?"done":""}">${takes[p.n]?takes[p.n]+" take"+(takes[p.n]>1?"s":""):"Not done"}</span></button>`).join("")||`<p style="color:var(--dim)">Nothing here.</p>`;
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;renderList()}});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".play");if(b)openPlay(plays.find(p=>p.n===b.dataset.n))});
 
+$("flag").onclick=()=>{if(!cur)return;vid.pause();$("fttl").textContent="What's wrong on #"+cur.ep+"?";
+  document.querySelectorAll("#fsheet input").forEach(c=>c.checked=false);$("fnote").value="";$("fsheet").classList.remove("hidden")};
+$("fcancel").onclick=()=>$("fsheet").classList.add("hidden");
+$("fsend").onclick=()=>{const why=[...document.querySelectorAll("#fsheet input:checked")].map(c=>c.value),note=$("fnote").value.trim();
+  if(!why.length&&!note){$("fnote").focus();return}
+  const msg="FILM ROOM FIX - #"+cur.ep+" "+cur.call+" ("+cur.game+", Hudl play "+cur.n+")\n"+why.join(", ")+(note?"\n"+note:"");
+  flags[cur.n]={t:Date.now(),v:cur.v||0,why,note};store.set("dbfr_flags",flags);$("fsheet").classList.add("hidden");
+  location.href="sms:"+DAD+(/iPhone|iPad|Mac/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(msg)};
 async function startCam(){
   if(stream)stream.getTracks().forEach(t=>t.stop());
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
