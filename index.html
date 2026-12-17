@@ -51,9 +51,9 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
       <li><b>Pre-snap</b> (10–15 sec) — slow down: coverage, safeties, leverage.</li>
       <li style="color:var(--gold)"><b>Arrows</b> (14–18 sec) — the concept and who you’re reading. The play stops on the arrows for you.</li>
       <li style="color:var(--gold)"><b>Let it roll</b> (9–13 sec) — your eyes and the throw.</li>
-      <li><b>Lesson</b> (7–10 sec) — one thing a young QB should take from it.</li><li style="list-style:none;margin-left:-20px;color:var(--dim)">Start with the 5 gold “Test” plays — they have talking points for each step.</li>
+      <li><b>Lesson</b> (7–10 sec) — one thing a young QB should take from it.</li><li><b>Outro</b> (4–6 sec) — “If you like this content, like, subscribe and share.”</li><li style="list-style:none;margin-left:-20px;color:var(--dim)">Start with the 5 gold “Test” plays. The prompts are talking points, not a script: glance, look at the camera, answer in your own words.</li>
     </ol>
-    <p>Pause the play any time — pauses are recorded. The take ends on its own after the Lesson.</p>
+    <p>Pause the play any time — pauses are recorded. The take ends on its own after the Outro.</p>
   </div>
   <div class="filters" id="filters"></div>
   <div id="list"></div>
@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
 #prompt{position:absolute;top:43%;left:8px;right:8px;background:rgba(7,9,13,.86);border:1px solid #2a3140;border-radius:16px;padding:10px 14px 12px}
 #prompt .pk{font:800 34px/1 "Barlow Condensed";color:var(--gold);display:inline-block}
 #prompt .ps{margin-left:8px;font:600 12px Inter;color:#111;background:var(--gold);padding:3px 8px;border-radius:99px;vertical-align:6px}
-#prompt .pc{font:600 17px/1.35 Inter;margin:6px 0 8px}
+#prompt .pc{font:700 22px/1.25 Inter;margin:6px 0 8px}
 #prompt .pb{height:6px;background:#222a36;border-radius:99px;overflow:hidden}
 #prompt .pb i{display:block;height:100%;width:0;background:var(--purple);transition:width .25s linear}
 #prompt .pn{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:6px}
@@ -141,11 +141,12 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cu
 const $=id=>document.getElementById(id);
 const W=1080,H=1920,TOP=170,VH=608,FACEY=TOP+VH;
 const BEATS=[
- {k:"HOOK",min:5,max:7,tip:"Say the result like a headline.",v:{seek:2.4,pause:true}},
- {k:"PRE-SNAP",min:10,max:15,tip:"Slow down. What did you see before the snap?",v:{seek:2.9,pause:true}},
- {k:"ARROWS",min:14,max:18,tip:"Explain the concept while the routes draw.",v:{seek:3.0,play:true,stopAt:10.0},short:true},
- {k:"LET IT ROLL",min:9,max:13,tip:"Talk through your eyes and the throw.",v:{seek:10.0,play:true},short:true},
- {k:"LESSON",min:7,max:10,tip:"One thing a young QB should take from it.",v:{play:true}}
+ {k:"HOOK",min:5,max:7,tip:"Say it like a headline",v:{seek:2.4,pause:true}},
+ {k:"PRE-SNAP",min:10,max:15,tip:"Where's the safety? What coverage?",v:{seek:2.9,pause:true}},
+ {k:"ARROWS",min:14,max:18,tip:"Route concept? Who's in conflict?",v:{seek:3.0,play:true,stopAt:10.0},short:true},
+ {k:"LET IT ROLL",min:9,max:13,tip:"When'd you know? Ball placement?",v:{seek:10.0,play:true},short:true},
+ {k:"LESSON",min:7,max:10,tip:"One tip for a young QB",v:{play:true}},
+ {k:"OUTRO",min:4,max:6,tip:"Say: If you like this, like, subscribe & share",v:{}}
 ];
 const GRACE=1.5;
 const MAXSEC=90;let marks=[],beatT0=0,guided=true,stopAt=null;
@@ -184,11 +185,14 @@ async function openPlay(p){
   try{await startCam()}catch(e){$("errmsg").textContent="The page couldn't open the camera and microphone ("+(e.name||"error")+").";show("err");return}
   cancelAnimationFrame(raf);loop();
 }
-function setBeat(){const B=BEATS[beat],c=(cur&&cur.cues)?cur.cues[beat]:B.tip;$("blab").textContent=(beat+1)+" · "+B.k+(B.short?" ★":"");$("btip").textContent=c;
+function setBeat(){const B=BEATS[beat],c=cueFor(beat);$("blab").textContent=(beat+1)+" · "+B.k+(B.short?" ★":"");$("btip").textContent=c;
   $("pk").textContent=B.k;$("pcue").textContent=c;$("pnext").textContent=beat<BEATS.length-1?"Next up: "+BEATS[beat+1].k:"Last one: wrap it up";
   $("pshortb").classList.toggle("hidden",!B.short);}
+function cueFor(i){const B=BEATS[i];if(!cur)return B.tip;
+  if(i===0)return "Say: "+(cur.hook||(res(cur)+" · "+cur.call));
+  if(i===3&&cur.roll)return cur.roll;if(i===4&&cur.lesson)return cur.lesson;return B.tip}
 function runVideo(){const v=BEATS[beat].v;if(!guided||!v)return;stopAt=v.stopAt??null;if(v.seek!=null)vid.currentTime=v.seek;if(v.pause)vid.pause();if(v.play)vid.play().catch(()=>{})}
-function goBeat(i){beat=i;beatT0=Date.now();if(rec&&rec.state==="recording")marks[beat]=(Date.now()-recStart)/1000;setBeat();runVideo()}
+function goBeat(i){beat=i;beatT0=Date.now();if(rec&&rec.state==="recording")marks[beat]=(Date.now()-recStart)/1000;setBeat();runVideo();beatTick()}
 $("bnext").onclick=()=>{if(rec&&rec.state==="recording"){const el=(Date.now()-beatT0)/1000;if(el<BEATS[beat].min)return;if(beat<BEATS.length-1)goBeat(beat+1);else rec.stop()}else if(beat<BEATS.length-1){beat++;setBeat()}};
 vid.addEventListener("timeupdate",()=>{if(stopAt!=null&&vid.currentTime>=stopAt){vid.pause();stopAt=null}});
 function beatTick(){if(!(rec&&rec.state==="recording"))return;const B=BEATS[beat],el=(Date.now()-beatT0)/1000;
