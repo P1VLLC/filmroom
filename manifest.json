@@ -5,7 +5,12 @@
   "result": "Complete",
   "gain": "",
   "file": "plays/002.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4586,
+   "cw": 0.5974
+  },
+  "ep": "001"
  },
  {
   "n": "003",
@@ -13,7 +18,12 @@
   "result": "Complete",
   "gain": "+15",
   "file": "plays/003.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4115,
+   "cw": 0.7604
+  },
+  "ep": "002"
  },
  {
   "n": "005",
@@ -21,7 +31,12 @@
   "result": "Complete",
   "gain": "+21",
   "file": "plays/005.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4193,
+   "cw": 0.8385
+  },
+  "ep": "003"
  },
  {
   "n": "033",
@@ -29,7 +44,12 @@
   "result": "Incomplete",
   "gain": "",
   "file": "plays/033.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.5049,
+   "cw": 0.5318
+  },
+  "ep": "004"
  },
  {
   "n": "049",
@@ -37,7 +57,12 @@
   "result": "Complete",
   "gain": "+26",
   "file": "plays/049.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.6029,
+   "cw": 0.7318
+  },
+  "ep": "005"
  },
  {
   "n": "074",
@@ -45,7 +70,12 @@
   "result": "Complete",
   "gain": "+14",
   "file": "plays/074.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.5682,
+   "cw": 0.7792
+  },
+  "ep": "006"
  },
  {
   "n": "075",
@@ -53,7 +83,12 @@
   "result": "Complete",
   "gain": "+7",
   "file": "plays/075.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.5208,
+   "cw": 0.6354
+  },
+  "ep": "007"
  },
  {
   "n": "076",
@@ -61,7 +96,12 @@
   "result": "Complete",
   "gain": "+12",
   "file": "plays/076.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.5724,
+   "cw": 0.7406
+  },
+  "ep": "008"
  },
  {
   "n": "077",
@@ -69,7 +109,12 @@
   "result": "Incomplete",
   "gain": "",
   "file": "plays/077.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4714,
+   "cw": 0.6354
+  },
+  "ep": "009"
  },
  {
   "n": "078",
@@ -79,7 +124,12 @@
   "file": "plays/078.mp4",
   "game": "Lee County 12-04",
   "test": 1,
-  "hook": "40-yd TD \u00b7 2nd & 10 \u00b7 Dagger"
+  "hook": "40-yd TD \u00b7 2nd & 10 \u00b7 Dagger",
+  "zoom": {
+   "cx": 0.5258,
+   "cw": 0.9484
+  },
+  "ep": "010"
  },
  {
   "n": "106",
@@ -87,7 +137,12 @@
   "result": "Complete",
   "gain": "+13",
   "file": "plays/106.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.5182,
+   "cw": 0.6406
+  },
+  "ep": "011"
  },
  {
   "n": "107",
@@ -97,7 +152,12 @@
   "file": "plays/107.mp4",
   "game": "Lee County 12-04",
   "test": 3,
-  "hook": "29 yds \u00b7 the wheel"
+  "hook": "29 yds \u00b7 the wheel",
+  "zoom": {
+   "cx": 0.5625,
+   "cw": 0.875
+  },
+  "ep": "012"
  },
  {
   "n": "109",
@@ -109,7 +169,12 @@
   "test": 5,
   "hook": "Missed fade \u00b7 here's why",
   "roll": "Where should the ball be?",
-  "lesson": "Fix for next time?"
+  "lesson": "Fix for next time?",
+  "zoom": {
+   "cx": 0.5065,
+   "cw": 0.987
+  },
+  "ep": "013"
  },
  {
   "n": "122",
@@ -117,7 +182,12 @@
   "result": "Complete",
   "gain": "+27",
   "file": "plays/122.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.3685,
+   "cw": 0.5234
+  },
+  "ep": "014"
  },
  {
   "n": "126",
@@ -125,7 +195,12 @@
   "result": "Complete",
   "gain": "+20",
   "file": "plays/126.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.3906,
+   "cw": 0.7812
+  },
+  "ep": "015"
  },
  {
   "n": "127",
@@ -133,7 +208,12 @@
   "result": "Complete",
   "gain": "+9",
   "file": "plays/127.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4323,
+   "cw": 0.7604
+  },
+  "ep": "016"
  },
  {
   "n": "130",
@@ -141,7 +221,12 @@
   "result": "Complete",
   "gain": "+8",
   "file": "plays/130.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.6979,
+   "cw": 0.5271
+  },
+  "ep": "017"
  },
  {
   "n": "147",
@@ -151,7 +236,12 @@
   "file": "plays/147.mp4",
   "game": "Lee County 12-04",
   "test": 2,
-  "hook": "4th & 12 \u00b7 33 yds"
+  "hook": "4th & 12 \u00b7 33 yds",
+  "zoom": {
+   "cx": 0.3995,
+   "cw": 0.799
+  },
+  "ep": "018"
  },
  {
   "n": "149",
@@ -159,7 +249,12 @@
   "result": "Complete",
   "gain": "+4",
   "file": "plays/149.mp4",
-  "game": "Lee County 12-04"
+  "game": "Lee County 12-04",
+  "zoom": {
+   "cx": 0.4047,
+   "cw": 0.8094
+  },
+  "ep": "019"
  },
  {
   "n": "150",
@@ -169,6 +264,11 @@
   "file": "plays/150.mp4",
   "game": "Lee County 12-04",
   "test": 4,
-  "hook": "3rd & 3 \u00b7 red-zone TD"
+  "hook": "3rd & 3 \u00b7 red-zone TD",
+  "zoom": {
+   "cx": 0.4341,
+   "cw": 0.8682
+  },
+  "ep": "020"
  }
 ]
