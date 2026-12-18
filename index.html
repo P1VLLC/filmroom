@@ -175,6 +175,13 @@ let lastDur=0,plays=[],cur=null,stream=null,facing="user",rec=null,chunks=[],rec
 const vid=document.createElement("video");vid.muted=true;vid.playsInline=true;vid.preload="auto";vid.crossOrigin="anonymous";
 const cam=document.createElement("video");cam.muted=true;cam.playsInline=true;cam.autoplay=true;
 const logo=new Image();logo.src="logo.png";
+function brand(c){const L=200;c.save();c.font='700 30px "Barlow Condensed",sans-serif';
+  const tw=c.measureText("WWW.DERRICKBAKER.COM").width,x=W-32-Math.max(tw,L)/2,y=H-L-84;
+  c.shadowColor="rgba(0,0,0,.65)";c.shadowBlur=14;
+  if(logo.complete&&logo.naturalWidth)c.drawImage(logo,x-L/2,y,L,L);
+  c.textAlign="center";c.fillStyle="#fff";c.fillText("WWW.DERRICKBAKER.COM",x,y+L+36);
+  c.textAlign="right";c.fillStyle="#f5c542";c.font='700 34px "Barlow Condensed",sans-serif';c.shadowBlur=0;
+  c.fillText("@derrickbakerqb1",W-32,62);c.restore()}
 const cv=$("cv"),cx=cv.getContext("2d");
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -262,7 +269,7 @@ function loop(){
   // step label (chapter) on the face strip while recording
   if(rec&&rec.state==="recording"){const k=BEATS[beat].k;cx.font='800 40px "Barlow Condensed",sans-serif';const w=cx.measureText(k).width+36;
     cx.fillStyle="rgba(7,9,13,.8)";cx.fillRect(24,FACEY+24,w,58);cx.fillStyle="#f5c542";cx.fillText(k,42,FACEY+54)}
-  if(logo.complete&&logo.naturalWidth)cx.drawImage(logo,W-180,H-200,140,140);
+  brand(cx);
   raf=requestAnimationFrame(loop);
 }
 
@@ -313,12 +320,24 @@ $("fire").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 function markDone(){takes[cur.n]=(takes[cur.n]||0)+1;store.set("dbfr_takes",takes)}
 $("redo").onclick=()=>openPlay(cur);
 $("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(lastBlob);a.download=fname();document.body.appendChild(a);a.click();a.remove();markDone();$("rmsg").textContent="Saved. Upload it to the Derrick Reactions folder in Drive."};
+const MOBILE=/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent));
+if(!MOBILE)$("save").textContent="Save to computer";
+async function pickSave(f){
+  const h=await window.showSaveFilePicker({id:"dbreact",suggestedName:f.name,types:[{description:"Video",accept:{[f.type.split(";")[0]]:["."+f.name.split(".").pop()]}}]});
+  const w=await h.createWritable();await w.write(f);await w.close();markDone();
+  $("rmsg").textContent="Saved as "+h.name+". If you picked the Derrick Reactions folder, it's already headed to Drive.";
+}
 $("send").onclick=async()=>{
   const f=new File([lastBlob],fname(),{type:lastBlob.type});
+  if(!MOBILE&&window.showSaveFilePicker){
+    $("rmsg").textContent="In the save box pick Google Drive › My Drive › Derrick Film › Derrick Reactions. It remembers next time.";
+    try{await pickSave(f)}catch(e){if(e.name!=="AbortError"){$("save").click();$("rmsg").textContent="Saved to Downloads. Drag it into Drive › Derrick Film › Derrick Reactions."}}
+    return}
   if(navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f],title:f.name});markDone();$("rmsg").textContent="Sent. In the share sheet pick Drive → Derrick Reactions.";}
-    catch(e){if(e.name!=="AbortError")$("rmsg").textContent="Couldn't open the share sheet — use Save to phone."}
-  }else{$("rmsg").textContent="This browser can't share files — use Save to phone."}
+    try{await navigator.share({files:[f],title:f.name});markDone();$("rmsg").textContent="Sent. In the share sheet pick Drive → Derrick Reactions.";return}
+    catch(e){if(e.name==="AbortError")return}
+  }
+  $("save").click();$("rmsg").textContent=MOBILE?"Couldn't open the share sheet, so it saved to your phone instead. Upload it to Drive › Derrick Reactions.":"Saved to Downloads. Drag it into Drive › Derrick Film › Derrick Reactions.";
 };
 $("pshort").onclick=()=>{const w=shortWin(),v=$("rv");if(!w)return;v.currentTime=w[0];v.play();const f=()=>{if(v.currentTime>=w[1]){v.pause();v.removeEventListener("timeupdate",f)}};v.addEventListener("timeupdate",f)};
 $("errback").onclick=()=>{stopAll();show("home")};
